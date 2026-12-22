@@ -1,12 +1,12 @@
 /* ==========================================================
    theme.css : the ONE file that controls the whole look.
-   Theme: "Midnight Blue" (dark). Variables only, nothing else.
+   Theme: "Warm Amber" (dark). Variables only, nothing else.
    ========================================================== */
 :root {
   /* Primary Colors */
-  --color-primary: #38bdf8;
-  --color-primary-light: #7dd3fc;
-  --color-primary-dark: #0284c7;
+  --color-primary: #f59e0b;
+  --color-primary-light: #fcd34d;
+  --color-primary-dark: #b45309;
   --color-secondary: #818cf8;
 
   /* Background Colors */
@@ -25,12 +25,12 @@
   --color-shadow: rgba(0, 0, 0, 0.55);
 
   /* Effects (glows, overlays, patterns) */
-  --color-glow-primary: rgba(56, 189, 248, 0.45);
+  --color-glow-primary: rgba(245, 158, 11, 0.45);
   --color-glow-accent: rgba(244, 114, 182, 0.45);
   --color-glow-secondary: rgba(129, 140, 248, 0.45);
   --color-overlay: rgba(2, 6, 23, 0.9);
   --color-nav-bg: rgba(15, 23, 42, 0.82);
-  --color-grid-line: rgba(56, 189, 248, 0.07);
+  --color-grid-line: rgba(245, 158, 11, 0.07);
   --color-scanline: rgba(255, 255, 255, 0.03);
 
   /* Family section warm sub-palette (applied only inside #family) */
