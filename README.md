@@ -73,7 +73,7 @@ https://github.com/subburajvelusamy51/portfolio-website
 
 Stylelint is used instead of CSSLint for modern CSS validation.
 
-Slack webhook delivery requires a configured SLACK_WEBHOOK_URL secret.
+Slack notifications are enabled using the SLACK_WEBHOOK_URL repository secret.
 External Slack delivery has not been verified.
 
 ## Git Branching Strategy
