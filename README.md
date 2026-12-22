@@ -1,89 +1,130 @@
 # Subburaj V | Profile Website + CI/CD
 
-A single-page personal profile site in a dark "Neon Gamer" theme.
-Built with **HTML5, CSS3 and vanilla JavaScript only**, deployed to **GitHub Pages** by **GitHub Actions**.
+A responsive single-page personal profile website with a Midnight Blue dark theme.
 
-Live site: https://subburajvelusamy51.github.io/project-html/
+Built using HTML5, CSS3 and vanilla JavaScript.
+Automatically deployed to GitHub Pages using GitHub Actions.
 
-## Structure
+## Live Website
 
-```
-project-html/
-├── index.html
-├── css/theme.css      <- CSS variables ONLY (the one theme file)
-├── css/style.css      <- layout and components, var() everywhere
-├── js/main.js
-├── images/{hero,journey,interests,family,hobbies}/
-├── .github/workflows/{validate,deploy,pr-checks,lighthouse,notify}.yml
-├── .htmlhintrc
-├── .gitignore
-└── README.md
-```
+https://subburajvelusamy51.github.io/portfolio-website/
 
-## Replace the placeholders with real photos (optional)
+## Repository
 
-- Family avatars: `images/family/father.svg`, `mother.svg`, `sister.svg`. Swap in real photos and update the three `src` values in `index.html`.
-- Hobby art: `images/hobbies/*.svg`. Swap in your own photos the same way (keep a descriptive `alt`).
+https://github.com/subburajvelusamy51/portfolio-website
 
-## One-time GitHub setup
+## Website Sections
 
-1. Create the repo `project-html` on GitHub (empty, no README).
-2. **Settings -> Pages -> Source: GitHub Actions.**
-3. **Settings -> Secrets and variables -> Actions -> New secret:** `SLACK_WEBHOOK_URL` (only if you use Slack; then uncomment the `curl` lines in `notify.yml`).
-4. After `pr-checks.yml` has run once: **Settings -> Branches -> Add rule** for `main`, tick *Require a pull request* and *Require status checks to pass*, then select **all-checks-passed**.
+- Hero
+- Professional Journey
+- Personal Likings: Movies, Food, Music, Books and Travel
+- Family
+- Hobbies and Passions
+- Footer
 
-## Git workflow (no direct commits to main)
+## Project Structure
 
-```bash
-git init -b main
-git add .gitignore README.md
-git commit -m "Initial commit: add README and .gitignore"
-git remote add origin https://github.com/subburajvelusamy51/project-html.git
-git push -u origin main
+    portfolio-website/
+    |-- index.html
+    |-- css/
+    |   |-- theme.css
+    |   |-- style.css
+    |-- js/
+    |   |-- main.js
+    |-- images/
+    |   |-- hero/
+    |   |-- journey/
+    |   |-- interests/
+    |   |-- family/
+    |   |-- hobbies/
+    |-- .github/
+    |   |-- workflows/
+    |       |-- validate.yml
+    |       |-- deploy.yml
+    |       |-- pr-checks.yml
+    |       |-- lighthouse.yml
+    |       |-- notify.yml
+    |-- .htmlhintrc
+    |-- .stylelintrc.json
+    |-- .gitignore
+    |-- README.md
 
-git checkout -b develop
-git push -u origin develop
-```
+## Website Features
 
-Then repeat this loop for each branch below (open a PR into `develop` each time; when a phase is complete, open a PR `develop -> main`):
+- Responsive desktop, tablet and mobile layouts
+- Hamburger navigation and smooth scrolling
+- Scroll-triggered animations using IntersectionObserver
+- Professional journey Show more and Show less toggle
+- Personal interest cards
+- Interactive family flip cards
+- Hobby gallery with JavaScript lightbox
+- Automatic copyright year
+- Back-to-top button
 
-| Branch | What goes in it |
+## CI/CD Pipeline
+
+| Workflow | Purpose |
 |---|---|
-| `feature/hero-section` | hero markup and styles |
-| `feature/journey-timeline` | timeline and "Show more" |
-| `feature/interests-cards` | interests card grid |
-| `feature/family-section` | flip cards, warm palette |
-| `feature/hobbies-gallery` | masonry and lightbox |
-| `ci/setup-validation` | `validate.yml`, `.htmlhintrc` |
-| `ci/setup-deploy` | `deploy.yml` |
-| `ci/setup-pr-checks` | `pr-checks.yml` |
-| `ci/setup-lighthouse` | `lighthouse.yml` |
-| `ci/setup-notifications` | `notify.yml` |
-| `theme/dark-mode` | `css/theme.css` ONLY |
-| `theme/warm-tones` | `css/theme.css` ONLY |
+| validate.yml | HTMLHint and Stylelint validation |
+| deploy.yml | Automatic GitHub Pages deployment |
+| pr-checks.yml | Pull request quality checks |
+| lighthouse.yml | Performance and accessibility audits |
+| notify.yml | Deployment status notifications |
 
-```bash
-git checkout develop
-git checkout -b feature/hero-section
-git add index.html css/style.css
-git commit -m "Add hero section with animated intro"
-git push origin feature/hero-section
-# open PR on GitHub -> base: develop, add a description, merge
-```
+Stylelint is used instead of CSSLint for modern CSS validation.
 
-## Theme exercise
+Slack notifications are enabled using the SLACK_WEBHOOK_URL repository secret.
+External Slack delivery has not been verified.
 
-`css/theme.css` in this project is already the dark gamer theme. To demonstrate the exercise honestly:
+## Git Branching Strategy
 
-1. Make your first commit of `css/theme.css` with the **light PDF default** (below) on `develop`.
-2. `git checkout -b theme/dark-mode`, replace the `:root` values with the Neon Gamer file, then
-   `git add css/theme.css && git commit -m "Switch to dark theme"`, push, open a PR, merge.
-3. `git checkout -b theme/warm-tones`, paste the warm values below, commit, push, open a PR.
+- main: Production branch
+- develop: Integration branch
+- feature/*: Website features and improvements
+- ci/*: CI/CD configuration and fixes
+- theme/*: Theme experiments
 
-Keep the extra variables (`--color-secondary`, glow, overlay, family palette, `--cut`) in every theme, because `style.css` uses them.
+Feature and CI changes are integrated through pull requests into develop.
+Production changes are merged from develop into main through pull requests.
 
-**Light default (PDF values):** `--color-primary:#2c3e50; --color-primary-light:#3498db; --color-primary-dark:#1a252f; --color-bg:#ffffff; --color-bg-secondary:#f8f9fa; --color-bg-card:#ffffff; --color-text:#2c3e50; --color-text-secondary:#6c757d; --color-text-inverse:#ffffff; --color-accent:#e74c3c; --color-border:#dee2e6; --color-shadow:rgba(0,0,0,0.1);`
+## Branch Protection
 
-**Warm tones (example):** `--color-primary:#d35400; --color-primary-light:#e67e22; --color-primary-dark:#a04000; --color-bg:#fff8f0; --color-bg-secondary:#fdebd0; --color-bg-card:#ffffff; --color-text:#4a2c1a; --color-text-secondary:#8a6a55; --color-text-inverse:#ffffff; --color-accent:#c0392b; --color-border:#f5cba7; --color-shadow:rgba(74,44,26,0.15);`
+The main branch requires pull requests and successful status checks:
+
+- validate
+- all-checks-passed
+
+Direct pushes, force pushes and branch deletion are restricted.
+
+## Theme System
+
+The website theme is controlled through CSS variables in css/theme.css.
+Layout and component styles are maintained in css/style.css.
+
+| Theme | Branch | Status |
+|---|---|---|
+| Neon Gamer | Initial project | Original dark theme |
+| Midnight Blue | theme/dark-mode | Deployed |
+| Warm Amber | theme/warm-tones | Additional theme experiment |
+
+The original project already used a dark theme rather than the PDF light default.
+The Midnight Blue and Warm Amber exercises changed only css/theme.css.
+Warm Amber is preserved on its own branch without production deployment.
+
+## Local Usage
+
+Clone the repository and open index.html in a web browser.
+
+No application frameworks, external JavaScript libraries or build tools
+are required to run the website locally.
+
+## Personal Images
+
+Family and hobby illustrations can be replaced with personal photos.
+Use descriptive alternative text when updating images.
+
+## Credits
 
 Built with HTML, CSS & JS | Deployed via GitHub Actions
+
+Subburaj V
